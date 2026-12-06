@@ -19,10 +19,8 @@ function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (IGNORE_DIRS.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      walk(full);
-    } else if (entry.isFile()) {
-      if (full === __filename) continue;
+    if (entry.isDirectory()) walk(full);
+    else if (entry.isFile() && full !== __filename) {
       const content = fs.readFileSync(full, 'utf-8');
       for (const pat of SECRET_PATTERNS) {
         if (pat.test(content)) {
@@ -36,4 +34,4 @@ function walk(dir) {
 
 walk(ROOT);
 if (hits > 0) process.exit(1);
-console.log('SECRET SCAN PASSED: 0 secret patterns found in repository files.');
+console.log('SECRET SCAN PASSED: 0 secret patterns found.');

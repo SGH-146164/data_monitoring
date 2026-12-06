@@ -17,9 +17,7 @@ function formatDelta(comparison) {
 }
 
 function renderStatusBadges(status) {
-  if (!status) {
-    return '<span class="badge-pill">상태: 미조회</span>';
-  }
+  if (!status) return '<span class="badge-pill">상태: 미조회</span>';
   const freshBadge =
     status.freshness === 'fresh'
       ? '<span class="badge-pill badge-fresh">fresh (최신 정상)</span>'
@@ -105,7 +103,7 @@ function renderLive(live) {
   renderDailyRows(
     document.getElementById('live-daily-rows'),
     live.daily_readings,
-    '아직 저장된 실제 기록이 없습니다. 상단 조회 버튼을 눌러 첫 조회를 실행하세요.'
+    '아직 저장된 실제 기록이 없습니다. 조회 버튼을 눌러 실행하세요.'
   );
 
   const snapEl = document.getElementById('live-snapshot-box');

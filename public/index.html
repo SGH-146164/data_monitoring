@@ -11,7 +11,7 @@
     <div>
       <span class="badge-pill">T04 · 무인증 공개 대시보드 · Asia/Seoul 기준</span>
       <h1>오늘의 진짜 정보판 — 서울 현재 기온 모니터링</h1>
-      <p class="subtitle">비개인 공개 원천(Open-Meteo) 실시간 조회 · 실패 시 마지막 정상값 보존 및 상태 분리 · 합성 Fixture 검증</p>
+      <p class="subtitle">비개인 공개 원천(Open-Meteo) 실시간 조회 · 실패 시 마지막 정상값 유지 · 합성 Fixture 검증</p>
     </div>
     <div class="header-actions">
       <button id="btn-live-fetch" class="btn primary">실시간 공개 데이터 조회 / 다시 시도</button>
@@ -19,11 +19,11 @@
   </header>
 
   <main class="container">
-    <section class="card" aria-labelledby="live-heading">
+    <section class="card">
       <div class="section-head">
         <div>
-          <h2 id="live-heading">1. 실제 공개 데이터 조회 (Live Source)</h2>
-          <p class="muted">서버 측 경로(<code>POST /api/live/fetch</code>)에서만 외부 API를 호출하며 비밀키를 브라우저에 노출하지 않습니다.</p>
+          <h2>1. 실제 공개 데이터 조회 (Live Source)</h2>
+          <p class="muted">서버 함수(<code>POST /api/live/fetch</code>)에서만 외부 API를 호출합니다.</p>
         </div>
         <div id="live-status-badges" class="status-group"></div>
       </div>
@@ -56,7 +56,6 @@
       <div class="split-grid">
         <div>
           <h3>일별 저장 기록 (Asia/Seoul 날짜 고유키)</h3>
-          <p class="muted small">같은 KST 날짜 재조회 시 기존 행을 원자적으로 갱신하고, 다음 KST 날짜에는 새 행을 추가합니다.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -70,7 +69,7 @@
                 </tr>
               </thead>
               <tbody id="live-daily-rows">
-                <tr><td colspan="6" class="empty">아직 저장된 실제 기록이 없습니다. 상단 조회 버튼을 눌러 첫 조회를 실행하세요.</td></tr>
+                <tr><td colspan="6" class="empty">아직 저장된 실제 기록이 없습니다. 조회 버튼을 눌러 실행하세요.</td></tr>
               </tbody>
             </table>
           </div>
@@ -78,17 +77,16 @@
 
         <div>
           <h3>정상 응답 1건 대조 (원본 응답 · 저장값 · 화면 표시값)</h3>
-          <p class="muted small">T04-C10 정합성 확인용 최근 정상 응답 스냅샷</p>
           <pre id="live-snapshot-box" class="code-box">아직 정상 응답 스냅샷이 없습니다.</pre>
         </div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="sandbox-heading">
+    <section class="card">
       <div class="section-head">
         <div>
-          <h2 id="sandbox-heading">2. 합성 Fixture 장애 · 유지 · 복구 시뮬레이터</h2>
-          <p class="muted">실제 기록과 분리된 합성 평가 상태에서 5대 실패 유형과 <code>stale → fresh</code> 복구를 결정론적으로 재현합니다.</p>
+          <h2>2. 합성 Fixture 장애 · 유지 · 복구 시뮬레이터</h2>
+          <p class="muted">실제 기록과 분리된 합성 상태에서 5대 실패 유형과 <code>stale → fresh</code> 복구를 재현합니다.</p>
         </div>
         <div class="btn-row">
           <button id="btn-seq-normal" class="btn secondary">정상 시퀀스 (D1-A → D1-B → D2)</button>
@@ -98,11 +96,10 @@
       </div>
 
       <div class="fixture-toolbar" id="fixture-buttons"></div>
-
       <div id="sandbox-status-bar" class="status-bar"></div>
       <div id="sandbox-error-banner" class="alert hidden"></div>
 
-      <div class="kpi-grid compact">
+      <div class="kpi-grid">
         <div class="kpi-box">
           <span class="kpi-label">합성 표시값 (마지막 정상값 유지)</span>
           <div class="kpi-value" id="sb-value">-</div>
@@ -139,10 +136,10 @@
       </div>
     </section>
 
-    <section class="card" aria-labelledby="asset-heading">
+    <section class="card">
       <div class="section-head">
         <div>
-          <h2 id="asset-heading">3. 공개 계약 패키지 SHA-256 무결성 검증</h2>
+          <h2>3. 공개 계약 패키지 SHA-256 무결성 검증</h2>
           <p class="muted" id="asset-package-id">패키지 ID 확인 중...</p>
         </div>
         <span id="asset-summary-badge" class="badge-pill">검증 중</span>
