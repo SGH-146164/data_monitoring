@@ -2,9 +2,10 @@
   "name": "t04-vercel-dashboard",
   "version": "1.0.0",
   "private": false,
+  "main": "server.js",
   "description": "T04 오늘의 진짜 정보판 — Vercel 외부 데이터 모니터링 대시보드",
   "scripts": {
-    "start": "node scripts/local-server.js",
+    "start": "node server.js",
     "test": "node tests/verify.js",
     "scan:secrets": "node tests/secret-scan.js"
   },
