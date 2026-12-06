@@ -1,0 +1,14 @@
+{
+  "name": "t04-real-information-board",
+  "version": "1.0.0",
+  "private": false,
+  "description": "T04 오늘의 진짜 정보판 — 외부 데이터 모니터링 대시보드",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tests/verify.js",
+    "scan:secrets": "node tests/secret-scan.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
